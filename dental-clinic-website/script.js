@@ -211,10 +211,51 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         if (isValid) {
-            // Show success message
-            showFormSuccess();
+            // Submit to backend
+            submitFormToBackend();
         }
     });
+
+    async function submitFormToBackend() {
+        const submitBtn = appointmentForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Submitting...';
+        submitBtn.disabled = true;
+
+        try {
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+
+            const response = await fetch('/api/appointments', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                showFormSuccess(result.message);
+            } else {
+                showError(document.getElementById('service'), result.message);
+            }
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            showError(document.getElementById('service'), 'Failed to submit form. Please try again.');
+        } finally {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
+    }
 
     function showError(input, message) {
         const formGroup = input.closest('.form-group');
