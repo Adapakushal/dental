@@ -1,0 +1,60 @@
+# ================================
+# System Files
+# ================================
+*.dat
+*.regtrans-ms
+NTUSER.*
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ================================
+# Screenshots (Binary Files)
+# ================================
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.ico
+
+# ================================
+# Build Artifacts & Dependencies
+# ================================
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.class
+*.o
+*.so
+*.exe
+dist/
+build/
+target/
+
+# ================================
+# Environment Files (Sensitive)
+# ================================
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ================================
+# IDE & Editor Files
+# ================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+.classpath
+
+# ================================
+# OS Files
+# ================================
+.DS_Store
+Thumbs.db
